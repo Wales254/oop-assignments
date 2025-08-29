@@ -1,0 +1,51 @@
+# Base class
+class Character:
+    def __init__(self, name, origin):
+        self._name = name       # Encapsulation (protected attribute)
+        self._origin = origin
+
+    def info(self):
+        return f"{self._name} from {self._origin}"
+
+    def move(self):
+        raise NotImplementedError("Subclass must implement move()")
+
+# Subclass 1
+class FlyingHero(Character):
+    def __init__(self, name, origin, power_level):
+        super().__init__(name, origin)
+        self.power_level = power_level
+
+    def move(self):
+        print(f"🦸 {self._name} is flying across the sky with power level {self.power_level}!")
+
+# Subclass 2
+class SpeedHero(Character):
+    def __init__(self, name, origin, speed):
+        super().__init__(name, origin)
+        self.speed = speed
+
+    def move(self):
+        print(f"⚡ {self._name} runs at lightning speed of {self.speed} km/h!")
+
+# Subclass 3
+class TechHero(Character):
+    def __init__(self, name, origin, gadgets):
+        super().__init__(name, origin)
+        self.gadgets = gadgets
+
+    def move(self):
+        print(f"🤖 {self._name} uses gadgets ({', '.join(self.gadgets)}) to move strategically!")
+
+# Create superhero objects
+heroes = [
+    FlyingHero("SkyMan", "Cloud City", 95),
+    SpeedHero("FlashBolt", "Earth", 1200),
+    TechHero("GearMaster", "Neo-Tokyo", ["Jetpack", "Grappling Hook", "Hoverboard"])
+]
+
+# Show info + polymorphism in action
+for hero in heroes:
+    print(hero.info())
+    hero.move()
+    print()
